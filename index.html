@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7f8">
+  <meta name="description" content="A little note from someone who hopes to make things right.">
+  <title>For my Cutiee &amp; Butterfly 🦋</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #41313d;
+      --muted: #806d7d;
+      --rose: #d66b8d;
+      --rose-dark: #b94e73;
+      --lavender: #9c83c5;
+      --paper: rgba(255, 255, 255, .76);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 15% 18%, rgba(255, 216, 226, .72), transparent 34rem),
+        radial-gradient(ellipse at 88% 75%, rgba(222, 211, 250, .68), transparent 35rem),
+        linear-gradient(135deg, #fff9f6 0%, #fff4f8 48%, #f7f3ff 100%);
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .page {
+      position: relative;
+      display: grid;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      padding: 48px 22px;
+      overflow-x: clip;
+      isolation: isolate;
+    }
+
+    .glow {
+      position: absolute;
+      z-index: -1;
+      width: 290px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .46);
+      filter: blur(2px);
+    }
+
+    .glow-one { top: 4%; left: -150px; }
+    .glow-two { right: -145px; bottom: 5%; width: 360px; }
+
+    .butterfly {
+      position: absolute;
+      z-index: -1;
+      color: rgba(190, 123, 164, .42);
+      font-size: clamp(32px, 5vw, 58px);
+      animation: flutter 5s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .butterfly-one { top: 12%; right: 15%; transform: rotate(15deg); }
+    .butterfly-two { bottom: 14%; left: 12%; animation-delay: -2s; font-size: 40px; }
+    .butterfly-three { top: 25%; left: 8%; animation-delay: -3.2s; font-size: 28px; }
+
+    .letter {
+      width: min(100%, 760px);
+      padding: clamp(30px, 7vw, 72px);
+      border: 1px solid rgba(255, 255, 255, .88);
+      border-radius: 30px;
+      background: var(--paper);
+      box-shadow: 0 28px 90px rgba(111, 75, 111, .14), inset 0 1px rgba(255, 255, 255, .9);
+      backdrop-filter: blur(18px);
+      text-align: center;
+      animation: arrive .8s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: var(--rose-dark);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before, .eyebrow::after {
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+      opacity: .48;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 9vw, 5.8rem);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 12px;
+      color: var(--rose-dark);
+      font-size: .78em;
+      font-style: italic;
+      letter-spacing: -.04em;
+    }
+
+    .butterfly-mark {
+      display: block;
+      margin: 27px auto 24px;
+      color: #bd6e9a;
+      font-size: 40px;
+      line-height: 1;
+      filter: drop-shadow(0 6px 10px rgba(189, 110, 154, .2));
+    }
+
+    .message {
+      max-width: 550px;
+      margin: 0 auto;
+      color: #695764;
+      font-size: clamp(1rem, 2.4vw, 1.14rem);
+      line-height: 1.85;
+    }
+
+    .message strong { color: #493743; font-weight: 650; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: min(100%, 300px);
+      margin: 28px auto;
+      color: #c586a4;
+      font-size: 14px;
+    }
+
+    .divider::before, .divider::after {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(197, 134, 164, .5));
+      content: "";
+    }
+
+    .divider::after { transform: rotate(180deg); }
+
+    .note-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      margin-top: 4px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(135deg, #d87898, #bc6eaa);
+      box-shadow: 0 10px 24px rgba(189, 92, 136, .25);
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+
+    .note-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 13px 28px rgba(189, 92, 136, .32);
+      filter: saturate(1.08);
+    }
+
+    .note-button:focus-visible {
+      outline: 3px solid #8e6ab1;
+      outline-offset: 4px;
+    }
+
+    .extra-note {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows .45s ease, opacity .35s ease, margin .35s ease;
+    }
+
+    .extra-note > div { overflow: hidden; }
+    .extra-note.is-open { grid-template-rows: 1fr; margin-top: 24px; opacity: 1; }
+
+    .extra-note p {
+      max-width: 490px;
+      margin: 0 auto;
+      padding: 20px 22px;
+      border: 1px solid rgba(197, 134, 164, .2);
+      border-radius: 18px;
+      color: #735c6e;
+      background: rgba(255, 247, 250, .75);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .signature {
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: .88rem;
+      letter-spacing: .03em;
+    }
+
+    .signature span { color: var(--rose-dark); }
+
+    .little-reminder {
+      max-width: 470px;
+      margin: 32px auto 0;
+      padding: 21px 24px 19px;
+      border: 1px solid rgba(185, 125, 163, .2);
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 246, 249, .85), rgba(247, 243, 255, .76));
+    }
+
+    .reminder-label {
+      margin: 0 0 8px;
+      color: #a56d8e;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .reminder-text {
+      min-height: 3.2em;
+      margin: 0;
+      color: #604d5c;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .feature-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .feature-button {
+      min-height: 48px;
+      padding: 0 17px;
+      border: 1px solid rgba(185, 125, 163, .32);
+      border-radius: 999px;
+      color: #80566e;
+      background: rgba(255, 255, 255, .7);
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .feature-button:hover {
+      transform: translateY(-2px);
+      background: white;
+      box-shadow: 0 7px 18px rgba(111, 75, 111, .12);
+    }
+
+    .feature-button:focus-visible {
+      outline: 3px solid #8e6ab1;
+      outline-offset: 3px;
+    }
+
+    .butterfly-pop {
+      position: fixed;
+      z-index: 5;
+      pointer-events: none;
+      animation: butterfly-float 2.2s ease-out forwards;
+      font-size: 27px;
+    }
+
+    .butterfly-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    @keyframes butterfly-float {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(.55) rotate(-12deg); }
+      15% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--drift)), -155px) scale(1.2) rotate(18deg); }
+    }
+
+    @keyframes flutter {
+      0%, 100% { translate: 0 0; rotate: -5deg; }
+      50% { translate: 0 -13px; rotate: 7deg; }
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(18px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding:
+          calc(20px + env(safe-area-inset-top))
+          calc(15px + env(safe-area-inset-right))
+          calc(20px + env(safe-area-inset-bottom))
+          calc(15px + env(safe-area-inset-left));
+      }
+      .letter { border-radius: 24px; padding: 30px 24px; }
+      .butterfly-one { top: 4%; right: 7%; }
+      .butterfly-two { bottom: 4%; left: 4%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="glow glow-one" aria-hidden="true"></div>
+    <div class="glow glow-two" aria-hidden="true"></div>
+    <span class="butterfly butterfly-one" aria-hidden="true">🦋</span>
+    <span class="butterfly butterfly-two" aria-hidden="true">🦋</span>
+    <span class="butterfly butterfly-three" aria-hidden="true">✦</span>
+
+    <article class="letter">
+      <p class="eyebrow">A little note from me</p>
+      <h1>I'm sorry,<span>Cutiee &amp; Butterfly</span></h1>
+      <span class="butterfly-mark" aria-hidden="true">🦋</span>
+
+      <p class="message">
+        Hey <strong>Cutiee</strong>, I’m truly sorry for hurting or upsetting you.
+        You mean a lot to me, and I never want you to feel that I take your
+        friendship for granted. I should have done better, and I’ll try to
+        listen, understand, and make things right.
+      </p>
+
+      <section class="little-reminder" aria-labelledby="reminderLabel">
+        <p class="reminder-label" id="reminderLabel">A little reminder for you</p>
+        <p class="reminder-text" id="reminderText" aria-live="polite">
+          You make ordinary days feel a little more lovely.
+        </p>
+        <div class="feature-actions">
+          <button class="feature-button" id="nextReminder" type="button">Another sweet reminder ✨</button>
+          <button class="feature-button" id="sendButterfly" type="button">Send a little butterfly 🦋</button>
+        </div>
+        <span class="butterfly-status" id="butterflyStatus" aria-live="polite"></span>
+      </section>
+
+      <div class="divider" aria-hidden="true">♡</div>
+
+      <button class="note-button" id="noteButton" type="button" aria-expanded="false" aria-controls="extraNote">
+        <span>A tiny note for my butterfly</span><span aria-hidden="true">♡</span>
+      </button>
+
+      <div class="extra-note" id="extraNote" aria-hidden="true">
+        <div>
+          <p>
+            No pressure to reply right away. I just wanted you to know that
+            I’m sorry, I care about you, and whenever you’re ready, I’m here
+            to listen. — from someone who calls you Cutiee 💗
+          </p>
+        </div>
+      </div>
+
+      <p class="signature">You deserve kindness, always <span>♡</span></p>
+    </article>
+  </main>
+
+  <script>
+    const noteButton = document.querySelector("#noteButton");
+    const extraNote = document.querySelector("#extraNote");
+    const reminderText = document.querySelector("#reminderText");
+    const nextReminder = document.querySelector("#nextReminder");
+    const sendButterfly = document.querySelector("#sendButterfly");
+    const butterflyStatus = document.querySelector("#butterflyStatus");
+    const reminders = [
+      "You make ordinary days feel a little more lovely.",
+      "Your kindness has a way of making people feel seen.",
+      "The world is brighter with your laugh in it.",
+      "You deserve the same care and happiness you give to others."
+    ];
+    let reminderIndex = 0;
+
+    noteButton.addEventListener("click", () => {
+      const isOpen = noteButton.getAttribute("aria-expanded") === "true";
+      noteButton.setAttribute("aria-expanded", String(!isOpen));
+      extraNote.setAttribute("aria-hidden", String(isOpen));
+      extraNote.classList.toggle("is-open", !isOpen);
+      noteButton.querySelector("span").textContent = isOpen
+        ? "A tiny note for my butterfly"
+        : "A little more from my heart";
+    });
+
+    nextReminder.addEventListener("click", () => {
+      reminderIndex = (reminderIndex + 1) % reminders.length;
+      reminderText.textContent = reminders[reminderIndex];
+    });
+
+    sendButterfly.addEventListener("click", () => {
+      const bounds = sendButterfly.getBoundingClientRect();
+      const symbols = ["🦋", "✨", "🦋", "✦", "🦋", "✨", "🦋"];
+
+      symbols.forEach((symbol, index) => {
+        const butterfly = document.createElement("span");
+        butterfly.className = "butterfly-pop";
+        butterfly.setAttribute("aria-hidden", "true");
+        butterfly.textContent = symbol;
+        butterfly.style.left = `${bounds.left + bounds.width / 2}px`;
+        butterfly.style.top = `${bounds.top + bounds.height / 2}px`;
+        butterfly.style.setProperty("--drift", `${(index - 3) * 26}px`);
+        butterfly.style.animationDelay = `${index * 70}ms`;
+        document.body.append(butterfly);
+        window.setTimeout(() => butterfly.remove(), 2600);
+      });
+
+      butterflyStatus.textContent = "A little butterfly is fluttering your way!";
+    });
+  </script>
+</body>
+</html>
